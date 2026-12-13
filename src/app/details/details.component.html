@@ -1,0 +1,11 @@
+<h2>Dane meteorologiczne</h2>
+@if (location(); as place) {
+  <p>{{ place.city }}, {{ place.country }}</p>
+  <ul>
+    @for (measurement of measurements(); track $index) {
+      <li>{{ measurement.date }} — {{ measurement.celsius }} °C</li>
+    }
+  </ul>
+} @else {
+  <p>Brak lokalizacji dla podanego ID.</p>
+}

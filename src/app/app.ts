@@ -1,15 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { List } from './list/list';
-import { Random } from './random/random';
 
 @Component({
-  imports: [RouterOutlet, Random, List],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [RouterOutlet],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
-export class App {
-  protected readonly title = signal('ProjektAngular');
-  protected readonly napis: string = 'Hello World';
-}
+export class App {}
