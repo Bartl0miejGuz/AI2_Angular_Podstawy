@@ -1,0 +1,16 @@
+<form (submit)="$event.preventDefault(); dodaj(pole.value); pole.value = ''">
+  <label>
+    Tekst do dodania
+    <input #pole type="text" required />
+  </label>
+  <button type="submit">Dodaj</button>
+</form>
+
+<ul>
+  @for (element of elementy(); track $index; let indeks = $index) {
+    <li>
+      {{ element }}
+      <a href="#" (click)="$event.preventDefault(); usun(indeks)">usuń</a>
+    </li>
+  }
+</ul>

@@ -1,0 +1,10 @@
+<h2>Losowanie od 1 do {{ max() }}</h2>
+<button type="button" (click)="losuj()">Losuj</button>
+<div aria-live="polite">
+  <p>Wylosowana liczba: {{ liczba() }}</p>
+  @if (liczba() <= max() / 2) {
+    <p class="zielony">Wynik jest mniejszy lub równy połowie maksimum.</p>
+  } @else {
+    <p class="czerwony">Wynik jest większy niż połowa maksimum.</p>
+  }
+</div>
