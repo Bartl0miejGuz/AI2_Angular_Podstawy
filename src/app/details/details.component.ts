@@ -1,9 +1,11 @@
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { Measurement, WeatherLocation, WeatherService } from '../services/weather.service';
 
 @Component({
+  imports: [MatCardModule],
   selector: 'app-details',
   templateUrl: './details.component.html',
 })

@@ -1,10 +1,11 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
 import { WeatherLocation, WeatherService } from '../services/weather.service';
 
 @Component({
   selector: 'app-locations',
-  imports: [RouterLink],
+  imports: [MatCardModule, RouterLink],
   templateUrl: './locations.component.html',
 })
 export class LocationsComponent implements OnInit {

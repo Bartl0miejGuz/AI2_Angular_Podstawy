@@ -1,11 +1,17 @@
-<h2>Dane meteorologiczne</h2>
-@if (location(); as place) {
-  <p>{{ place.city }}, {{ place.country }}</p>
-  <ul>
-    @for (measurement of measurements(); track $index) {
-      <li>{{ measurement.date }} — {{ measurement.celsius }} °C</li>
+<mat-card appearance="raised">
+  <mat-card-header>
+    <h2 mat-card-title>Dane meteorologiczne</h2>
+  </mat-card-header>
+  <mat-card-content>
+    @if (location(); as place) {
+      <p>{{ place.city }}, {{ place.country }}</p>
+      <ul>
+        @for (measurement of measurements(); track $index) {
+          <li>{{ measurement.date }} — {{ measurement.celsius }} °C</li>
+        }
+      </ul>
+    } @else {
+      <p>Brak lokalizacji dla podanego ID.</p>
     }
-  </ul>
-} @else {
-  <p>Brak lokalizacji dla podanego ID.</p>
-}
+  </mat-card-content>
+</mat-card>
